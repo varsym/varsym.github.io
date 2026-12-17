@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pattern Quest — Kids' Games</title>
+  <meta name="description" content="What comes next? Spot the pattern — the first step towards maths olympiads, for kids aged 7 to 10.">
+  <meta name="theme-color" content="#7b61ff">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/game.css">
+  <script src="../../assets/js/game-shell.js" defer></script>
+  <script src="pattern-quest.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to game</a>
+  <div class="bubble b1" aria-hidden="true">2,4,?</div>
+  <div class="bubble b2" aria-hidden="true">★</div>
+  <div class="bubble b3" aria-hidden="true">★●★</div>
+  <div class="bubble b4" aria-hidden="true">♥</div>
+  <div id="confetti" aria-hidden="true"></div>
+
+  <header class="site-header container">
+    <a class="brand" href="../../" aria-label="Back to all games">
+      <span class="brand-badge" aria-hidden="true">★</span><span>Kids' Games</span>
+    </a>
+    <div class="header-actions">
+      <a class="pill-btn" href="../../">🏠 All games</a>
+      <button class="pill-btn" id="soundBtn" type="button" aria-pressed="true">♪ Sound on</button>
+    </div>
+  </header>
+
+  <main class="container pb-5" id="main">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-10 col-xl-9">
+
+        <section class="card-panel" id="settingsScreen" aria-labelledby="settingsTitle">
+          <div class="hero text-center pb-2">
+            <div class="hero-mascot" aria-hidden="true">🧩</div>
+            <h1 id="settingsTitle">Pattern Quest</h1>
+            <p>Every pattern has a secret rule. Can you spot it and say what comes next?</p>
+            <div class="age-subject-badges">
+              <span class="age-badge">👧👦 Ages 7–10</span>
+              <span class="subject-badge">🏅 Maths · Patterns</span>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <h2 class="setting-label"><span class="step-dot" style="background:var(--blue)">1</span> Choose your quest</h2>
+            <div class="chips" id="difficultyChips" role="group" aria-label="Difficulty">
+              <button class="chip" type="button" data-level="easy" aria-pressed="true">🌱 Explorer · ages 7–8</button>
+              <button class="chip" type="button" data-level="hard" aria-pressed="false">🏅 Challenger · ages 8–10</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <h2 class="setting-label"><span class="step-dot" style="background:var(--orange)">2</span> How many patterns?</h2>
+            <div class="chips" id="countChips" role="group" aria-label="Number of patterns">
+              <button class="chip" type="button" data-count="5" aria-pressed="false">5</button>
+              <button class="chip" type="button" data-count="10" aria-pressed="true">10</button>
+              <button class="chip" type="button" data-count="15" aria-pressed="false">15</button>
+            </div>
+          </div>
+
+          <p class="error" id="settingsError" aria-live="polite"></p>
+          <button class="big-btn" id="startBtn" type="button">Start the quest! 🧩</button>
+        </section>
+
+        <section id="gameScreen" hidden aria-label="Game">
+          <div class="game-top">
+            <button class="round-btn" id="quitBtn" type="button" aria-label="Stop and go back to settings">✕</button>
+            <div class="progress-track" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+              <div class="progress-fill" id="progressFill"><span class="progress-rocket" aria-hidden="true">🚀</span></div>
+            </div>
+          </div>
+          <div class="pills">
+            <span class="pill" id="questionPill">Pattern 1 of 10</span>
+            <span class="pill" id="starsPill">⭐ 0</span>
+            <span class="pill" id="streakPill">🔥 Streak 0</span>
+            <span class="pill" id="elapsedPill">⏱ 0:00</span>
+          </div>
+          <div class="card-panel prompt-card" id="promptCard">
+            <div id="promptArea"></div>
+            <p class="feedback" id="feedback" aria-live="polite">You can do it!</p>
+            <button class="big-btn next-btn" id="nextBtn" type="button" hidden>Next pattern →</button>
+            <button class="skip-btn" id="skipBtn" type="button">Skip this one →</button>
+          </div>
+        </section>
+
+        <section class="card-panel" id="resultsScreen" hidden aria-labelledby="resultTitle">
+          <div class="text-center">
+            <span class="trophy" aria-hidden="true">🏆</span>
+            <div class="result-stars" id="resultStars"></div>
+            <h2 class="result-title" id="resultTitle">Mission complete!</h2>
+            <p class="result-message" id="resultMessage"></p>
+          </div>
+          <div class="stat-grid">
+            <div class="stat s1"><div class="value" id="statScore">–</div><div class="label">First-try correct</div></div>
+            <div class="stat s2"><div class="value" id="statAccuracy">–</div><div class="label">Accuracy</div></div>
+            <div class="stat s3"><div class="value" id="statTime">–</div><div class="label">Total time</div></div>
+            <div class="stat s4"><div class="value" id="statAvg">–</div><div class="label">Seconds per pattern</div></div>
+            <div class="stat s2"><div class="value" id="statStreak">–</div><div class="label">Best streak 🔥</div></div>
+            <div class="stat s1"><div class="value" id="statTries">–</div><div class="label">Total tries</div></div>
+          </div>
+          <h3 class="review-title">Your patterns</h3>
+          <div class="review" id="reviewList"></div>
+          <div class="row g-3 mt-3">
+            <div class="col-12 col-md-4"><button class="big-btn" id="againBtn" type="button">Play again 🔁</button></div>
+            <div class="col-12 col-md-4"><button class="secondary-btn" id="trickyBtn" type="button">Practice tricky ones 🎯</button></div>
+            <div class="col-12 col-md-4"><button class="secondary-btn" id="changeBtn" type="button">Change settings</button></div>
+          </div>
+          <p class="text-center mt-4 mb-0"><a class="home-link" href="../../">🏠 Back to all games</a></p>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer container text-center">
+    <p>Olympiad tip: look at how each step changes — is it adding, doubling, or growing faster?</p>
+  </footer>
+</body>
+</html>
